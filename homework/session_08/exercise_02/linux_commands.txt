@@ -1,0 +1,123 @@
+# Module 05 / Session 08 / Exercise 02
+# Chronological record; credentials and unrelated history omitted.
+
+## Physical openSUSE host — preflight
+cat /etc/os-release
+free -h
+df -h /home/white_ember
+docker version
+docker info
+docker compose version
+docker buildx version
+git --version
+gh auth status
+gh api user --jq .login
+docker ps --format 'table {{.Names}}\t{{.Image}}\t{{.Status}}'
+
+## Physical openSUSE host — source discovery and audit
+git -C /home/white_ember/Downloads/Backup_OS/DevOps-Lab/md05_ss05_bai_04 rev-parse HEAD
+git -C /home/white_ember/Downloads/Backup_OS/DevOps-Lab/md05_ss05_bai_04 show --stat --oneline 5734a76ee28cc9a4fd164294fc3ac2b0080b2b9a -- user-service
+sed -n '1,240p' /home/white_ember/Downloads/Backup_OS/DevOps-Lab/md05_ss05_bai_04/user-service/build.gradle
+cat /home/white_ember/Downloads/Backup_OS/DevOps-Lab/md05_ss05_bai_04/user-service/gradle/wrapper/gradle-wrapper.properties
+grep -RInE '(password|passwd|secret|token|api[_-]?key|private[_-]?key|BEGIN [A-Z ]*PRIVATE KEY)' /home/white_ember/Downloads/Backup_OS/DevOps-Lab/md05_ss05_bai_04/user-service --exclude-dir=.git --exclude-dir=.gradle --exclude-dir=build --exclude='*.jar'
+
+## Physical openSUSE host — isolated Docker host selection
+systemctl is-active docker
+find /home/white_ember/.local/share/ri-ci-runner-vm -maxdepth 1 -type f -printf '%f %s bytes\n'
+pgrep -af 'qemu-system.*rikkei-ci-runner|qemu.*2228'
+bash /home/white_ember/DevOps-Lab/md05_ss08_bai_01/scripts/start-vm.sh
+ssh rikkei-ci-runner 'hostname; cat /etc/os-release; free -h; df -h /; sudo -n systemctl is-active docker; sudo -n docker version; sudo -n docker info'
+
+## Physical openSUSE host — workspace
+mkdir -p /home/white_ember/DevOps-Lab/md05_ss08_bai_02
+src=/home/white_ember/Downloads/Backup_OS/DevOps-Lab/md05_ss05_bai_04/user-service
+dst=/home/white_ember/DevOps-Lab/md05_ss08_bai_02
+cp -a "$src/build.gradle" "$src/settings.gradle" "$src/gradlew" "$src/gradlew.bat" "$src/.gitattributes" "$dst/"
+cp -a "$src/gradle" "$dst/"
+cp -a "$src/src" "$dst/"
+chmod +x /home/white_ember/DevOps-Lab/md05_ss08_bai_02/gradlew
+chmod +x /home/white_ember/DevOps-Lab/md05_ss08_bai_02/scripts/*.sh
+
+## Official documentation reviewed (read-only)
+https://docs.docker.com/build/building/multi-stage/
+https://docs.docker.com/reference/dockerfile/
+https://docs.docker.com/build/building/context/
+https://docs.docker.com/reference/cli/docker/image/inspect/
+https://hub.docker.com/_/eclipse-temurin
+https://docs.spring.io/spring-boot/gradle-plugin/packaging.html
+
+## Isolated Ubuntu Docker host — source transfer
+tar --exclude='.git' --exclude='.gradle' --exclude='build' -C /home/white_ember/DevOps-Lab/md05_ss08_bai_02 -czf /tmp/opencode/md05_ss08_bai_02-src.tgz .
+scp /tmp/opencode/md05_ss08_bai_02-src.tgz rikkei-ci-runner:/tmp/md05_ss08_bai_02-src.tgz
+ssh rikkei-ci-runner 'tar -xzf /tmp/md05_ss08_bai_02-src.tgz -C ~/md05_ss08_bai_02'
+
+## Isolated Ubuntu Docker host — builds and measurements
+sudo -n docker build --progress=plain -f Dockerfile.single-stage -t rikkei-ss08-bai02-user-service:single-stage .
+sudo -n docker build --progress=plain -f Dockerfile -t rikkei-ss08-bai02-user-service:multi-stage .
+sudo -n docker image inspect rikkei-ss08-bai02-user-service:single-stage --format '{{.Size}}'
+sudo -n docker image inspect rikkei-ss08-bai02-user-service:multi-stage --format '{{.Size}}'
+sudo -n bash scripts/compare-images.sh
+sudo -n bash scripts/verify-images.sh
+sudo -n docker history --no-trunc rikkei-ss08-bai02-user-service:single-stage
+sudo -n docker history --no-trunc rikkei-ss08-bai02-user-service:multi-stage
+
+## Isolated Ubuntu Docker host — runtime and JAR inspection
+sudo -n docker run --rm --entrypoint java rikkei-ss08-bai02-user-service:multi-stage -version
+sudo -n docker run --rm --entrypoint sh rikkei-ss08-bai02-user-service:multi-stage -c 'test -s /app/app.jar && ls -lh /app/app.jar'
+sudo -n docker run --rm --entrypoint sh rikkei-ss08-bai02-user-service:multi-stage -c 'test ! -e /app/src && test ! -e /app/gradlew && test ! -e /app/build.gradle'
+sudo -n docker run --rm --entrypoint sh rikkei-ss08-bai02-user-service:multi-stage -c 'command -v javac'
+sudo -n docker create --name rikkei-ss08-bai02-extract-single rikkei-ss08-bai02-user-service:single-stage
+sudo -n docker create --name rikkei-ss08-bai02-extract-multi rikkei-ss08-bai02-user-service:multi-stage
+sudo -n docker cp rikkei-ss08-bai02-extract-single:/app/app.jar /tmp/ss08-single-app.jar
+sudo -n docker cp rikkei-ss08-bai02-extract-multi:/app/app.jar /tmp/ss08-multi-app.jar
+# zipfile.ZipFile.testzip(), namelist(), read(MANIFEST.MF), hashlib.sha256() used.
+# Results: docs/evidence/jar-integrity.txt; full jar listings also verified using host JDK:
+jar tf .evidence-work/ss08-bai02-final/single.jar > docs/evidence/jar-entries-single.txt
+jar tf .evidence-work/ss08-bai02-final/multi.jar > docs/evidence/jar-entries-multi.txt
+sudo -n docker rm rikkei-ss08-bai02-extract-single rikkei-ss08-bai02-extract-multi
+# Earlier 25-second test timed out; final test used original source configuration:
+timeout 60s sudo -n docker run --rm --name rikkei-ss08-bai02-startup --network none -e SERVER_PORT=8080 rikkei-ss08-bai02-user-service:multi-stage
+# Final exit=1, PostgreSQL connection refused; not an application health success.
+sudo -n docker image ls --tree rikkei-ss08-bai02-user-service
+# Local socket GET /v1.57/images/json?manifests=true inspected read-only for accounting.
+# Only assignment-related accounting records were retained in docs/evidence.
+
+## Physical openSUSE host — evidence capture
+hyprctl dispatch 'hl.dsp.window.move({workspace = 9, window = "address:0x560c9ba0a890"})'
+hyprctl dispatch 'hl.dsp.focus({workspace = 9})'
+# Workspace 9 later used by SS07 agent: move only this assignment's terminal to 12.
+hyprctl dispatch 'hl.dsp.window.move({workspace = 12, window = "address:0x560c9ba0a890"})'
+hyprctl dispatch 'hl.dsp.focus({workspace = 12})'
+# Dedicated Kitty with command-line overrides; no desktop or Kitty config edited.
+# Dockerfiles displayed with cat -n; build logs displayed from full saved actual logs.
+# Size/history/runtime scripts executed over SSH from this dedicated window.
+grim -T 1800005e homework/session_08/exercise_02/01_single_stage_dockerfile.png
+grim -T 1800005e homework/session_08/exercise_02/02_multi_stage_dockerfile.png
+grim -T 1800005e homework/session_08/exercise_02/03_single_stage_build_success.png
+grim -T 1800005e homework/session_08/exercise_02/04_multi_stage_build_success.png
+grim -T 1800005e homework/session_08/exercise_02/05_image_size_comparison.png
+grim -T 1800005e homework/session_08/exercise_02/06_image_layer_comparison.png
+grim -T 1800005e homework/session_08/exercise_02/07_runtime_image_verification.png
+grim -T 1800005e homework/session_08/exercise_02/08_source_code_exclusion.png
+sha256sum homework/session_08/exercise_02/*.png
+
+## GitHub submission
+git init -b main
+git config --local user.name 'ng.trgg.phcc'
+git config --local user.email 'phuockt04062005@gmail.com'
+# Repository publication and release commands are recorded below after final review.
+
+## Physical host — final verification and public repository creation
+bash -n scripts/*.sh
+git diff --cached --check -- .dockerignore .gitignore Dockerfile Dockerfile.single-stage README.md scripts docs/*.md homework/session_08/exercise_02/linux_commands.txt
+(cd homework/session_08/exercise_02 && sha256sum -c SHA256SUMS)
+sha256sum -c docs/evidence/source-sha256.txt
+ssh rikkei-ci-runner 'cd ~/md05_ss08_bai_02; sudo -n bash scripts/verify-images.sh; sudo -n bash scripts/compare-images.sh'
+gh repo create ng-trng-phcc/md05_ss08_bai_02 --public --description 'Rikkei DevOps Module 05 / Session 08 / Exercise 02: measured Spring Boot Docker multi-stage optimization'
+git remote add origin git@github.com:ng-trng-phcc/md05_ss08_bai_02.git
+
+## Verification note
+# Full git diff --cached --check reports inherited source/log whitespace only.
+# Assignment-authored Dockerfiles, scripts, Markdown and command documentation pass.
+# Original Java/resources and genuine logs deliberately remain unmodified.
+# Other assignment now uses rikkei-ci-runner; do not power it off.

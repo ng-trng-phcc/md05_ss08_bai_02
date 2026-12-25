@@ -1,0 +1,13 @@
+.gradle/
+build/
+.idea/
+.vscode/
+*.log
+!docs/evidence/single-build.log
+!docs/evidence/multi-build.log
+.env
+.env.*
+.DS_Store
+.evidence-work/
+*.pem
+*.key

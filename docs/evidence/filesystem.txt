@@ -1,0 +1,7 @@
+uid=10001 gid=10001 groups=10001
+/app/app.jar
+Source, Gradle, intermediate build and javac exclusion: PASS
+138168	/opt/java/openjdk
+41348	/usr
+796	/lib
+65164	/app

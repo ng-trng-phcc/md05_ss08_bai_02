@@ -1,0 +1,83 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.single-stage
+#1 transferring dockerfile: 309B done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 2.2s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/eclipse-temurin:17-jdk-alpine
+#4 DONE 1.9s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 371B done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 DONE 0.0s
+
+#7 [1/4] FROM docker.io/library/eclipse-temurin:17-jdk-alpine@sha256:c4ca466f9ff25bdb4d28ff87199655c027d37b00226469e61d53f5fa11aae873
+#7 resolve docker.io/library/eclipse-temurin:17-jdk-alpine@sha256:c4ca466f9ff25bdb4d28ff87199655c027d37b00226469e61d53f5fa11aae873 0.0s done
+#7 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 5.96kB done
+#6 DONE 0.0s
+
+#8 [2/4] WORKDIR /app
+#8 CACHED
+
+#9 [3/4] COPY . .
+#9 DONE 0.1s
+
+#10 [4/4] RUN chmod +x ./gradlew     && ./gradlew --no-daemon bootJar     && cp build/libs/user-service.jar /app/app.jar
+#10 0.462 Fetching distribution.
+#10 0.463 Downloading https://services.gradle.org/distributions/gradle-9.5.1-bin.zip
+#10 3.677 .............10%.............20%..............30%.............40%.............50%..............60%.............70%..............80%.............90%.............100%
+#10 13.89 
+#10 13.89 Welcome to Gradle 9.5.1!
+#10 13.89 
+#10 13.89 Here are the highlights of this release:
+#10 13.89  - Task provenance in reports and failure messages
+#10 13.89  - Type-safe accessors for precompiled Kotlin Settings plugins
+#10 13.89 
+#10 13.89 For more details see https://docs.gradle.org/9.5.1/release-notes.html
+#10 13.89 
+#10 13.99 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.5.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+#10 15.09 Daemon will be stopped at the end of the build 
+#10 72.59 > Task :compileJava
+#10 72.59 > Task :processResources
+#10 72.59 > Task :classes
+#10 72.59 > Task :resolveMainClassName
+#10 76.09 > Task :bootJar
+#10 76.09 
+#10 76.09 [Incubating] Problems report is available at: file:///app/build/reports/problems/problems-report.html
+#10 76.09 
+#10 76.09 Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+#10 76.09 
+#10 76.09 You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+#10 76.09 
+#10 76.09 For more on this, please refer to https://docs.gradle.org/9.5.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+#10 76.09 
+#10 76.09 BUILD SUCCESSFUL in 1m 15s
+#10 76.09 4 actionable tasks: 4 executed
+#10 76.09 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.1/userguide/configuration_cache_enabling.html
+#10 DONE 76.4s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 13.3s done
+#11 exporting manifest sha256:347d2d4bbb16eb334d9822ff7a964135b57419606662e0e2238b00e853b3679a 0.0s done
+#11 exporting config sha256:cb837f31f30e5184538ed35b0beb79288ffb00c4a35df815f89809d7feffdfab 0.0s done
+#11 exporting attestation manifest sha256:5e1f038957b2fc6a35dc2a0b4132e2ec058063aabc990ca999418685720a1438 0.0s done
+#11 exporting manifest list sha256:e18375eb310c1828e9e5c3ff1feebb53082f6b7b7c2166b0bdfedfb75d10052d
+#11 exporting manifest list sha256:e18375eb310c1828e9e5c3ff1feebb53082f6b7b7c2166b0bdfedfb75d10052d 0.0s done
+#11 naming to docker.io/library/rikkei-ss08-bai02-user-service:single-stage done
+#11 unpacking to docker.io/library/rikkei-ss08-bai02-user-service:single-stage
+#11 unpacking to docker.io/library/rikkei-ss08-bai02-user-service:single-stage 3.3s done
+#11 DONE 16.8s

@@ -1,0 +1,8 @@
+Image size comparison
+Image                        Bytes           MB          MiB
+single-stage            1315489259      1315.49      1254.55
+multi-stage              392009539       392.01       373.85
+absolute reduction       923479720
+percentage reduction          70.20%
+Architecture: linux/amd64 (both images)
+Below 150 MB: no

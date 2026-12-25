@@ -1,0 +1,3 @@
+REPOSITORY                       TAG            IMAGE ID                                                                  CREATED          SIZE
+rikkei-ss08-bai02-user-service   single-stage   sha256:e18375eb310c1828e9e5c3ff1feebb53082f6b7b7c2166b0bdfedfb75d10052d   2 minutes ago    1.32GB
+rikkei-ss08-bai02-user-service   multi-stage    sha256:9e99d2e0ec74fa7788c2c242fbb58fda96eed4450cf96b8c5a35a7b482d53556   41 minutes ago   392MB

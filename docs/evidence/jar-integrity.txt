@@ -1,0 +1,56 @@
+=== single-stage JAR ===
+bytes=66720259
+sha256=d1b04668dfb864e410e90948aed029d07d9560f13b183cdb68b0e78a4812d386
+CRC=PASS
+main_class=PASS
+nested_libraries=109
+Manifest-Version: 1.0
+Main-Class: org.springframework.boot.loader.launch.JarLauncher
+Start-Class: com.quickbite.user_service.UserServiceApplication
+Spring-Boot-Version: 4.1.0
+Spring-Boot-Classes: BOOT-INF/classes/
+Spring-Boot-Lib: BOOT-INF/lib/
+Spring-Boot-Classpath-Index: BOOT-INF/classpath.idx
+Spring-Boot-Layers-Index: BOOT-INF/layers.idx
+Build-Jdk-Spec: 17
+Implementation-Title: user_service
+Implementation-Version: 0.0.1-SNAPSHOT
+
+
+Largest nested libraries (uncompressed entry bytes):
+15258514 BOOT-INF/lib/hibernate-core-7.4.1.Final.jar
+4655898 BOOT-INF/lib/byte-buddy-1.18.10.jar
+3599448 BOOT-INF/lib/tomcat-embed-core-11.0.22.jar
+2218865 BOOT-INF/lib/spring-web-7.0.8.jar
+2190661 BOOT-INF/lib/aspectjweaver-1.9.25.1.jar
+2178660 BOOT-INF/lib/spring-data-jpa-4.1.0.jar
+2141851 BOOT-INF/lib/spring-security-config-7.1.0.jar
+2087643 BOOT-INF/lib/prometheus-metrics-exposition-formats-1.5.1.jar
+=== multi-stage JAR ===
+bytes=66720259
+sha256=d1b04668dfb864e410e90948aed029d07d9560f13b183cdb68b0e78a4812d386
+CRC=PASS
+main_class=PASS
+nested_libraries=109
+Manifest-Version: 1.0
+Main-Class: org.springframework.boot.loader.launch.JarLauncher
+Start-Class: com.quickbite.user_service.UserServiceApplication
+Spring-Boot-Version: 4.1.0
+Spring-Boot-Classes: BOOT-INF/classes/
+Spring-Boot-Lib: BOOT-INF/lib/
+Spring-Boot-Classpath-Index: BOOT-INF/classpath.idx
+Spring-Boot-Layers-Index: BOOT-INF/layers.idx
+Build-Jdk-Spec: 17
+Implementation-Title: user_service
+Implementation-Version: 0.0.1-SNAPSHOT
+
+
+Largest nested libraries (uncompressed entry bytes):
+15258514 BOOT-INF/lib/hibernate-core-7.4.1.Final.jar
+4655898 BOOT-INF/lib/byte-buddy-1.18.10.jar
+3599448 BOOT-INF/lib/tomcat-embed-core-11.0.22.jar
+2218865 BOOT-INF/lib/spring-web-7.0.8.jar
+2190661 BOOT-INF/lib/aspectjweaver-1.9.25.1.jar
+2178660 BOOT-INF/lib/spring-data-jpa-4.1.0.jar
+2141851 BOOT-INF/lib/spring-security-config-7.1.0.jar
+2087643 BOOT-INF/lib/prometheus-metrics-exposition-formats-1.5.1.jar

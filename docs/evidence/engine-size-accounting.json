@@ -1,0 +1,72 @@
+[
+  {
+    "RepoTags": [
+      "rikkei-ss08-bai02-user-service:single-stage"
+    ],
+    "Manifests": [
+      {
+        "ID": "sha256:347d2d4bbb16eb334d9822ff7a964135b57419606662e0e2238b00e853b3679a",
+        "Descriptor": {
+          "mediaType": "application/vnd.oci.image.manifest.v1+json",
+          "digest": "sha256:347d2d4bbb16eb334d9822ff7a964135b57419606662e0e2238b00e853b3679a",
+          "size": 1816,
+          "platform": {
+            "architecture": "amd64",
+            "os": "linux"
+          }
+        },
+        "Available": true,
+        "Size": {
+          "Content": 520713707,
+          "Total": 1315489259
+        },
+        "Kind": "image",
+        "ImageData": {
+          "Platform": {
+            "architecture": "amd64",
+            "os": "linux"
+          },
+          "Size": {
+            "Unpacked": 794775552
+          },
+          "Containers": null
+        }
+      }
+    ]
+  },
+  {
+    "RepoTags": [
+      "rikkei-ss08-bai02-user-service:multi-stage"
+    ],
+    "Manifests": [
+      {
+        "ID": "sha256:d9a8d45bdab73e7fd5043e21aa6561c9f43d0c78cf964f04718589913c3f588f",
+        "Descriptor": {
+          "mediaType": "application/vnd.oci.image.manifest.v1+json",
+          "digest": "sha256:d9a8d45bdab73e7fd5043e21aa6561c9f43d0c78cf964f04718589913c3f588f",
+          "size": 1624,
+          "platform": {
+            "architecture": "amd64",
+            "os": "linux"
+          }
+        },
+        "Available": true,
+        "Size": {
+          "Content": 130651971,
+          "Total": 392009539
+        },
+        "Kind": "image",
+        "ImageData": {
+          "Platform": {
+            "architecture": "amd64",
+            "os": "linux"
+          },
+          "Size": {
+            "Unpacked": 261357568
+          },
+          "Containers": null
+        }
+      }
+    ]
+  }
+]

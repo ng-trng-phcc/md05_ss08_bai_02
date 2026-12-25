@@ -1,0 +1,13 @@
+# Only source and the original Gradle build inputs enter either build.
+# Everything else (Git, credentials, caches, output, docs, screenshots) is excluded.
+**
+!src/
+!src/**
+!build.gradle
+!settings.gradle
+!gradlew
+!gradlew.bat
+!gradle/
+!gradle/wrapper/
+!gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.properties
